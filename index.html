@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Khata</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0b57d0;
+      --accent-hover: #0842a0;
+      --success-bg: #dff3e6;
+      --success-border: #1a7f37;
+      --error-bg: #fbe0dc;
+      --error-border: #cf222e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    header {
+      margin-block-end: 1.25rem;
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.15rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .status-banner {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      margin-block-end: 1.25rem;
+      font-weight: 500;
+    }
+
+    .status-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #115325;
+    }
+
+    .status-error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: #8c1721;
+    }
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-block-end: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-block-end: 0.9rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input,
+    select,
+    button {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 44px;
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    input,
+    select {
+      border: 1px solid #767676;
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      margin-block-start: 0.25rem;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--accent-hover);
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible,
+    .table-wrapper:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .section-header h2 {
+      margin: 0;
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .empty-state {
+      margin: 0;
+      color: var(--muted);
+      padding: 1rem 0;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: start;
+    }
+
+    th,
+    td {
+      padding: 0.75rem 0.75rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    thead th {
+      background: #f0f3f6;
+      font-weight: 700;
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    tbody th {
+      font-weight: 600;
+      background: var(--surface);
+    }
+
+    .num {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @container (width < 540px) {
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin-block-end: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      tbody th {
+        background: #f0f3f6;
+        border-block-end: 1px solid var(--border);
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        text-align: end;
+      }
+
+      td:last-child {
+        border-block-end: none;
+      }
+
+      td[data-label]::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--muted);
+        text-align: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mini Khata</h1>
+      <p class="subtitle">Record customer udhaar and payments in whole rupees.</p>
+    </header>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <div class="forms-grid">
+      <section class="card">
+        <h2 id="add-customer-heading">Add Customer</h2>
+        <form id="customer-form" aria-labelledby="add-customer-heading" novalidate>
+          <div class="field">
+            <label for="customer-name">Name</label>
+            <input type="text" id="customer-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="customer-phone">Phone Number</label>
+            <input type="tel" id="customer-phone" name="phone" autocomplete="tel" autocorrect="off" spellcheck="false" required>
+          </div>
+          <div class="field">
+            <label for="customer-limit">Udhaar Limit (Rs)</label>
+            <input type="text" id="customer-limit" name="limit" inputmode="numeric" autocorrect="off" required>
+          </div>
+          <button type="submit">Add Customer</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 id="add-udhaar-heading">Add Udhaar</h2>
+        <form id="udhaar-form" aria-labelledby="add-udhaar-heading" novalidate>
+          <div class="field">
+            <label for="udhaar-customer">Customer</label>
+            <select id="udhaar-customer" name="phone" required>
+              <option value="">-- Select customer --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="udhaar-amount">Amount (Rs)</label>
+            <input type="text" id="udhaar-amount" name="amount" inputmode="numeric" autocorrect="off" required>
+          </div>
+          <div class="field">
+            <label for="udhaar-date">Date</label>
+            <input type="date" id="udhaar-date" name="date" required>
+          </div>
+          <button type="submit">Add Udhaar</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 id="add-payment-heading">Receive Payment</h2>
+        <form id="payment-form" aria-labelledby="add-payment-heading" novalidate>
+          <div class="field">
+            <label for="payment-customer">Customer</label>
+            <select id="payment-customer" name="phone" required>
+              <option value="">-- Select customer --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="payment-amount">Amount (Rs)</label>
+            <input type="text" id="payment-amount" name="amount" inputmode="numeric" autocorrect="off" required>
+          </div>
+          <div class="field">
+            <label for="payment-date">Date</label>
+            <input type="date" id="payment-date" name="date" required>
+          </div>
+          <button type="submit">Receive Payment</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="section-header">
+        <h2 id="customers-heading">Customers &amp; Balances</h2>
+        <p id="summary-text" class="summary">0 customers &middot; Total owed: Rs 0</p>
+      </div>
+
+      <p id="empty-state" class="empty-state">No customers added yet.</p>
+
+      <div id="customers-table-wrapper" tabindex="0" role="region" aria-labelledby="customers-heading" class="table-wrapper" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Customer</th>
+              <th scope="col">Phone</th>
+              <th scope="col" class="num">Limit (Rs)</th>
+              <th scope="col" class="num">Balance (Rs)</th>
+            </tr>
+          </thead>
+          <tbody id="customers-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
